@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Market Scout Agent</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header>
+    <h1>Market Scout Agent</h1>
+    <button id="settingsToggle" class="ghost" title="Settings">Settings</button>
+  </header>
+
+  <section id="settings" hidden>
+    <label>Gemini API key
+      <input id="apiKey" type="password" placeholder="Paste your key from aistudio.google.com" autocomplete="off" />
+    </label>
+    <label>Model
+      <input id="model" type="text" placeholder="gemini-2.5-flash" />
+    </label>
+    <button id="saveSettings">Save</button>
+    <span id="settingsStatus"></span>
+  </section>
+
+  <section id="examples">
+    <button class="chip">Calculate the sum of the exponential values of the first 6 Fibonacci numbers.</button>
+    <button class="chip">How much is 0.35 bitcoin worth in Indian rupees right now?</button>
+    <button class="chip">How did Ethereum move over the last 7 days? Give the percentage change and the average price, then notify me.</button>
+    <button class="chip">Watch Bitcoin and alert me when it goes 2% above the current price.</button>
+  </section>
+
+  <main id="chain"></main>
+
+  <footer>
+    <textarea id="query" rows="2" placeholder="Ask about crypto prices, currencies or a calculation..."></textarea>
+    <div class="row">
+      <button id="run">Run agent</button>
+      <button id="copyLog" class="ghost">Copy log</button>
+      <button id="clear" class="ghost">Clear</button>
+    </div>
+  </footer>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

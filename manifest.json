@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Market Scout Agent",
+  "version": "1.0.0",
+  "description": "An agentic AI side panel: it loops over an LLM and custom tools for live crypto prices, currency conversion, exact math and price alerts.",
+  "permissions": ["storage", "sidePanel", "notifications", "alarms"],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.coingecko.com/*",
+    "https://api.frankfurter.dev/*"
+  ],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": { "default_title": "Open Market Scout Agent" },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+}
