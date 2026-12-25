@@ -2,15 +2,17 @@
 import { runAgent } from "./agent.js";
 
 const $ = (id) => document.getElementById(id);
-const DEFAULT_MODEL = "gemini-2.5-flash";
+const DEFAULT_MODEL = "gemini-3.5-flash-lite";
+const RETIRED_MODELS = ["gemini-2.5-flash"]; // saved by older versions; no longer served
+const pickModel = (m) => (!m || RETIRED_MODELS.includes(m) ? DEFAULT_MODEL : m);
 const log = []; // plain-text log of everything, for "Copy log"
 
 // ---------- settings ----------
 
 async function loadSettings() {
-  const { apiKey = "", model = DEFAULT_MODEL } = await chrome.storage.local.get(["apiKey", "model"]);
+  const { apiKey = "", model } = await chrome.storage.local.get(["apiKey", "model"]);
   $("apiKey").value = apiKey;
-  $("model").value = model;
+  $("model").value = pickModel(model);
   if (!apiKey) $("settings").hidden = false;
 }
 
@@ -87,7 +89,9 @@ function onEvent(ev) {
 async function run() {
   const query = $("query").value.trim();
   if (!query) return;
-  const { apiKey, model = DEFAULT_MODEL } = await chrome.storage.local.get(["apiKey", "model"]);
+  const stored = await chrome.storage.local.get(["apiKey", "model"]);
+  const apiKey = stored.apiKey;
+  const model = pickModel(stored.model);
   if (!apiKey) {
     $("settings").hidden = false;
     onEvent({ type: "error", text: "Add your Gemini API key in Settings first." });
